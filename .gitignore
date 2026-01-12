@@ -1,1 +1,32 @@
-node_modules
+# Dependency directories
+node_modules/
+/jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Generated files
+build/Release
+coverage
+*.lcov
+
+# Environment variables
+.env
+.env.test
+
