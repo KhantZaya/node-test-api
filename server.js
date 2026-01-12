@@ -9,7 +9,29 @@ const app = express();
 app.use(express.json());
 
 // Load OpenAPI spec
-const openapiDocument = YAML.load(path.join(__dirname, "openapi.yaml"));
+// const openapiDocument = YAML.load(path.join(__dirname, "openapi.yaml"));
+const openapiDocument = {
+  openapi: "3.0.3",
+  info: {
+    title: "Test API",
+    version: "1.0.0",
+    description: "Simple Express API documented with OpenAPI"
+  },
+  servers: [{ url: "https://node-test-api-five.vercel.app/" }],
+  paths: {
+    "/api/test": {
+      get: {
+        summary: "Test endpoint",
+        responses: {
+          "200": {
+            description: "Successful test response"
+          }
+        }
+      }
+    }
+  }
+};
+
 
 // Serve OpenAPI UI
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openapiDocument));
